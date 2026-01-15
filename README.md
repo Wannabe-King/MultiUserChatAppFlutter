@@ -1,16 +1,84 @@
 # chat_flutter
 
-A new Flutter project.
+## Features
 
-## Getting Started
+- User login using Frappe session authentication
 
-This project is a starting point for a Flutter application.
+- User signup via custom backend API
 
-A few resources to get you started if this is your first Flutter project:
+- Chat list with pull-to-refresh
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- One-on-one chat creation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Near real-time messaging using polling
+
+- Message send and receive
+
+- Logout support
+
+- Clean, native Flutter UI
+
+## Backend Integration
+
+The app communicates with the following Frappe APIs:
+
+- login
+
+- logout
+
+- signup
+
+- get_me
+
+- get_my_chats
+
+- create_chat
+
+- get_chat_messages
+
+- send_message
+
+Authentication is session-based and maintained using HTTP cookies.
+
+## Project structure
+
+```
+lib/
+ ├── main.dart
+ ├── services/
+ │    ├── api_client.dart
+ │    ├── auth_service.dart
+ │    └── chat_service.dart
+ ├── screens/
+ │    ├── login_screen.dart
+ │    ├── signup_screen.dart
+ │    ├── chat_list_screen.dart
+ │    └── chat_screen.dart
+ └── models/
+      ├── chat.dart
+      └── message.dart
+```
+
+## Running App(Development)
+
+### Prerequisite
+- Flutter SDK installed
+
+- Android Emulator or iOS Simulator
+
+- Frappe backend running locally
+
+The app connects to the Frappe dev server using:
+```
+http://10.0.2.2:8000
+```
+
+
+### Start the app
+
+```
+flutter pub get
+flutter run
+```
+
+
